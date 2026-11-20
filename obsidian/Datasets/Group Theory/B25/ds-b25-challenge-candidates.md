@@ -410,14 +410,14 @@ Each record has:
 | C3\|9\|3 | 991 | mid sweep | flip | 104 |
 | C1\|8\|14 | 462 | residue sweep | flip | 11 |
 
-- **Runs** (cpuserver, all with certificates off; the Lead certified each chain afterwards with `certify_chain`): single target C3\|6\|14 (job 20261113-225145-34da1a); mid sweep (20261113-230647-c8d3a3); sweep of the candidates of ≥ 800 letters, longest first, 15 workers, 30 min wall per word (20261113-231126-8eb343; 28 of 44 targets run, 6 breaks); C3r2\|3,3\|0 continued from its 8 saved 747-letter words, 16 workers (20261114-151119-676019; broke after 2.3 h, 54 steps); sweep from kbmag residues (20261114-151345-49e2c6; 5 min per word; broke C1\|8\|14 from its registry word in one step, none of the residues).
+- **Runs** (cpuserver, all with certificates off; the Lead certified each chain afterwards with `certify_chain`): single target C3\|6\|14 (job 20261113-225145-34da1a); mid sweep (20261113-230647-c8d3a3); sweep of the candidates of ≥ 800 letters, longest first, 15 workers, 30 min wall per word (20261113-231126-8eb343; 28 of 44 targets run, 6 breaks); C3r2\|3,3\|0 continued from its 8 saved 747-letter words, 16 workers (20261114-151119-676019; broke after 2.3 h, 54 steps); sweep from kbmag residues (20261114-151345-49e2c6; 5 min per word; broke C1\|8\|14 from its registry word in one step, none of the residues; the residues were truncated kbmag output and non-trivial, see the correction under revision 12).
 - **Certificates.** One per target; every chain goes registry word → empty (for the continuation through the saved words, chains kept). Records carry `pool_break` with route, experiment, job and n_cells. `solver_identity.beam_s1` describes the program.
 - **Caveats.** Certificate cells include fifth powers of period up to 56. Hardness of the 93 is relative to the solvers listed in revisions 2–11.
 
 ## Revision 12 (2026-11-19): S1-long2 sweep
 
 > [!info] Plain English
-> The S1 beam ran on all 93 candidates from their registry words, 45 minutes per word on 16 workers, longest first, and broke 39 of them (249–1263 letters). Each break has a certificate that two independent checks replayed. A parallel run of the same beam on the kbmag residues of all 93 words (36–37 letters, 40 minutes each) emptied none: every one of the 39 broken words has a residue the beam could not empty. 54 candidates remain.
+> The S1 beam ran on all 93 candidates from their registry words, 45 minutes per word on 16 workers, longest first, and broke 39 of them (249–1263 letters). Each break has a certificate that two independent checks replayed. A parallel run of the same beam on the kbmag residues of all 93 words (36–37 letters, 40 minutes each) emptied none. 54 candidates remain. **Correction 2026-11-20:** the 'kbmag residues' were first-line truncations of kbmag's wrapped output, not reductions. All 93 are non-trivial in B0(2,5), so the residue runs searched non-trivial words and say nothing about peaks. The real kbmag n0 result is the registry word shortened by 0–6 letters.
 
 | id | registry length | last move | cells |
 |---|---|---|---|
@@ -461,7 +461,7 @@ Each record has:
 | C3r2\|3,3\|25 | 303 | T-blind | 228 |
 | C1\|6\|29 | 249 | v5 | 133 |
 
-- **Run** (cpuserver, certificates off; the Lead certified each chain afterwards with `certify_chain`): S1-long2, job 20261116-010652-977edb (2026-11-16/17, 46 h); starts: the registry word and the shortest saved S1 words with their chains. Companion run S1-kbres2, job 20261116-011409-e40fdb: the same beam from the kbmag residues, 0 of 93 empty (residues down to 14–37 letters).
+- **Run** (cpuserver, certificates off; the Lead certified each chain afterwards with `certify_chain`): S1-long2, job 20261116-010652-977edb (2026-11-16/17, 46 h); starts: the registry word and the shortest saved S1 words with their chains. Companion run S1-kbres2, job 20261116-011409-e40fdb: the same beam from the kbmag residues, 0 of 93 empty (residues down to 14–37 letters; void, the residues were truncated kbmag output and are non-trivial in B0(2,5)).
 - **Certificates.** One per target; every chain goes registry word → empty. Records carry `pool_break` with route, experiment, job and n_cells. `solver_identity.beam_s1_long2` describes the run.
 - **Caveats.** Certificate cells include fifth powers of period up to 125. Hardness of the 54 is relative to the solvers listed in revisions 2–12.
 
