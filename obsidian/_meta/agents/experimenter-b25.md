@@ -109,6 +109,12 @@ Tag per [[tags]] (6-axis): `#agent/exp-b25 #user/<handle> #domain/group-theory #
 - Output to `runs/b25/<experiment-type>/<timestamp>/`.
 - Capture summary to `Agents/<your-user>/Experimenter-B25/output/<experiment>-<YYYY-MM-DD>.md` with command, runtime, where it ran, provenance record.
 
+- **Back up long-compute data on the Mac (owner 2026-11-21).** Storage is cheap; compute is slow and expensive. Any data a long run produced that could be reused later must be copied to the Mac drive before the host copy can be lost (`rjob cleanup`, host rebuild, VM disk cleanup). This covers kbmag rule files and automata, dumps, beam roots and chains, trained models and checkpoints, caches and raw per-word outputs, not just summaries.
+  - Where: the location the project profile names; if it names none, the gitignored repo-root `shared/backups/<project>/<job-id>/` (Mac drive). Never the VM disk (it is small) and never git.
+  - Keep files unchanged (gzip is fine) and add a short `README.md` per folder: what each file is, the job id, the producing command/config, size and sha256.
+  - Not sure whether some output is useful? Ask the human (through Lead) with a list of what the run produced and the sizes, and back up what they choose. When in doubt, back it up.
+  - Report the backup (path, total size) in the results capture. A job is not done until its reusable data is backed up.
+
 ### Phase 4 — Score & update results
 - Add a row (or update the rows for variants) in `Experiments/Group Theory/Burnside Group/B25/<Experiment Type>/results/<technique>-results.md` table (filename per [[naming-conventions]] § Rule 5 — qualified with the technique name; no bare `results.md`).
 - Update `_progress.md`: move the experiment from "Next" to "What's been tried" with one-line outcome.

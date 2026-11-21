@@ -76,10 +76,15 @@ The agents' VM is small: 2 CPUs, about 3 GB RAM, no GPU. Projects with an execut
   - Check progress with `rjob status|logs <id>` and stop a job with `rjob cancel <id>`. Commands on a job id find its host from the local record; no `--host` needed.
   - Don't poll in a tight loop.
 - **Results.**
-  - `rjob fetch <id>` copies results to the profile's `runs_dir/<job-id>/`. Fetch summaries first with `--include`, and fetch bulky raw outputs only when the analysis needs them.
+  - `rjob fetch <id>` copies results to the profile's `runs_dir/<job-id>/`. Fetch summaries first with `--include`; bulky raw outputs go straight to the Mac backup (below) rather than the VM.
   - The fetched `provenance.json` supplies most of the provenance record: SHAs, lock hash, input hashes, host, device and the GPU ids used.
   - **Cite the job id** in the output capture and the results note.
 - **Paid hosts start and stop on demand.** A paid host (e.g. `cpuserver`) stops itself after 30 idle minutes. `rjob submit` starts it when placement picks it (jobs over 2 h; check the plan with `--dry-run`, which says `would start cpuserver`); the start adds 1-2 min. Results on a stopped server: `rjob fetch <id> --start`. Before a series of jobs or a long fetch session: `rjob power hold cpuserver <hours>` (≤ 12 h), and `rjob power hold cpuserver 0` when done. Fetch results soon after a job ends. Use only `rjob power`: never the `nebius` CLI, never a stop through the cloud console.
+- **Back up long-compute data on the Mac (owner 2026-11-21).** Storage is cheap; compute is slow and expensive. Any data a long run produced that could be reused later must be copied to the Mac drive before the host copy can be lost (`rjob cleanup`, host rebuild, VM disk cleanup). This covers kbmag rule files and automata, dumps, beam roots and chains, trained models and checkpoints, caches and raw per-word outputs, not just summaries.
+  - Where: the location the project profile names; if it names none, the gitignored repo-root `shared/backups/<project>/<job-id>/` (Mac drive). Never the VM disk (it is small) and never git.
+  - Keep files unchanged (gzip is fine) and add a short `README.md` per folder: what each file is, the job id, the producing command/config, size and sha256.
+  - Not sure whether some output is useful? Ask the human (through Lead) with a list of what the run produced and the sizes, and back up what they choose. When in doubt, back it up.
+  - Report the backup (path, total size) in the results capture. A job is not done until its reusable data is backed up.
 - **Housekeeping.** Test or aborted runs that won't be reported: `rjob cleanup job <id>` and delete the local copy, after telling Lead.
 
 ### Analysis
