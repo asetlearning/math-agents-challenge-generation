@@ -7,16 +7,16 @@ project: challenge-gen
 instance: B(2,5)
 kind: trivial-words
 format: "JSON (schema b25-challenge-candidates v1); letters a A b B (A = a⁻¹, B = b⁻¹); certificates as lists of [relator index, conjugator] over the R7 table, with the used relators included; from revision 3 certificate_chain as [core, conjugator] cells over literal fifth powers; from revision 6 those chains are in the gzip JSON file b25_challenge_certificates.json.gz (schema b25-challenge-certificates v1)"
-records: "revision 6 (same records as revision 5): 138 candidates (T-028), 89 tested (7 from revision 1 + 5 broken T-028 words + 8 broken by the algo-mixer reducer + 69 broken by the b25-solver: 7 in revision 4, 62 in revision 5)"
+records: "revision 13: 50 candidates (T-028), 177 tested (7 from revision 1 + 5 broken T-028 words + 8 broken by the algo-mixer reducer + 157 broken by the b25-solver: 7 in revision 4, 62 in revision 5, 7 in revision 7, 4 in revision 8, 11 in revision 9, 13 in revision 10, 10 in revision 11, 39 in revision 12, 4 in revision 13)"
 files:
   - path: "math-agents-challenge-generation:data/b25_challenge_candidates.json"
-    sha256: cef5ff2de30818ecfd81a12d395c7701ab4dd446ebb21a2ed5035aa6dcd22052   # revision 6
-    bytes: 1971301
+    sha256: 2d5418d6b0a9c6be7f17336ee51f3b4e6b8c74cc8b92dc7790d0fa3cf70acdb5   # revision 13
+    bytes: 1959811
     role: data (candidates, tested records; certificate_chain_ref pointers into the certificates file)
   - path: "math-agents-challenge-generation:data/b25_challenge_certificates.json.gz"
-    sha256: d8f0a1086b5f4d55cce33a5e65e7dc27d625aff5e155ea2271e3e3cf4c9fd3e7   # gzip -9, mtime 0; uncompressed sha256 916b74fab0970084adc955bd5f55ebb914850a840064d79558763bc996d233c4
-    bytes: 148705
-    role: certificate_chain of the 81 tested records that have one (revision 6)
+    sha256: 9d6ff30743bebd6cf6f29ea5fce8d886f5aec700db58675e503658069d487def   # gzip -9, mtime 0; uncompressed sha256 1796a9b2d3acebb0fc7094d84f9b83bb198db8f949b23f410a549f8da10dffd8
+    bytes: 752937
+    role: certificate_chain of the 169 tested records that have one (revision 13)
   - path: "math-agents-challenge-generation:data/b25_t028_survivors_220_rev4.json.gz"
     sha256: 2c321be52a1e6506cebbd251392eed76698ba84df1e9746ac2e4c4fbc4a7e5fa   # gzip -9 -n; uncompressed sha256 c0e22bb0837b82e163649387690913184a7b7cc322ad0faacfd71637f3fac78e, 117355550 bytes
     bytes: 2867414
@@ -26,8 +26,8 @@ derived_from:
   - "T-028 survivors file revision 4 (Lead's private run folder), sha256 c0e22bb0837b82e163649387690913184a7b7cc322ad0faacfd71637f3fac78e; published unchanged as the .gz file above (revision 2)"
   - "Lead's private results file of the 12 Validator-confirmed T-024 words with R7 certificates (gitignored), sha256 cd1ae09d3a0455ac45dff22950f066cb3fd76c92dc1df4069555a668ba1c17be — origin: T-024 onion pilot, [[t024-challenge-census-and-onion-probe-2026-10-17]] §10.6"
   - "the owner's residual-words file of 2026-10-19 (gitignored shared/ folder), sha256 890d6de4cee833109fb2e462462623bb9e9116f5ea549e47711addebaabab75e — origin: the owner's solver chain on the 12 words"
-produced_by: "revision 6: b25_pyproject_agentic b25solver-registry-certs edd5426, experiments/challenge_gen/bench/registry_io.py (split; load restores the chains). Revision 5: b25_pyproject_agentic b25solver-mixer-bridge ec7f072 (tcgraph ba72168), experiments/b25_solver/registry_rev4.build driven by a revision-5 script in the Lead's run folder (revision fields set to 5); breaks from E4-blind-insertion-R (b25 89d8bda) and E4-mixer (b25 4a4cf7c, certificates rebuilt with the mixer_replay bridge fix ec7f072) ([[project-b25-solver]]). Revision 4: b25_pyproject_agentic b25solver-stage1 f693f81 (tcgraph ba72168), experiments/b25_solver/registry_rev4.py; breaks from E2-whitehead-solvers, E3-whitehead-loop and E0-rebuild-seed-pool ([[project-b25-solver]]). Revision 3: b25_pyproject_agentic t028-pilot ad87d88, experiments/challenge_gen/t028/mixer_registry_rev3.py (builder and validation) and mixer_chain_cert.py (chained certificates); mixer runs via experiments/challenge_gen/t028/mixer_rung.py and jobs/run_t028_mixer*.sh. Revision 2: b25_pyproject_agentic t028-pilot ae6ca36, experiments/challenge_gen/t028/build_public_registry.py (sha256 ff0d7124457afcfeacebf7ca84c286f5b3439e5c8bc167a72dc755ddc1240d13). Revision 1: b25_pyproject_agentic, branch t027-candidates-solvers: experiments/challenge_gen/solvers/build_candidates.py (sha256 63118b080b9a4702f568d6bc58c57cbf693cadcfd3189dea1273d725dfb1418e; solver harness, 13 files, sha256 b826ff9852b97549b7c65cee0405485d509ef9c5ab4ebecfb5b1075cdf55fb26); repo@sha added when the branch is committed"
-property_claimed: "Revision 1 records: trivial in free B(2,5), proved by an R7 certificate that re-expands exactly to its word (L0-cert). T-028 candidates (revision 2): W is trivial by construction (a product of conjugated images of certified trivial words); 200 of the 215 words are proved equal to W in the free group modulo fifth powers (certificate chain, L0); 15 reach their word through a coset-enumeration step (equality in a finitely presented cover, reproduction block in the .gz file). Revision 3: the 8 words broken by the algo-mixer reducer carry a certificate_chain proving the registry word is a product of conjugates of literal fifth powers (free B(2,5) proof; some fifth powers have period > 7, so these are not G_7 relators). Revision 4: the 7 words broken by the b25-solver carry a certificate_chain of the same kind (registry word = product of conjugates of literal fifth powers). Revision 5: the 62 words broken by the b25-solver E4 loop carry a certificate_chain of the same kind. 'shortest_known' words equal the registry word only by the solver steps that produced them (not certified). 'candidates' holds human-approved challenge candidates; 'tested' holds evaluated words that are not candidates, with their solver verdicts."
+produced_by: "revision 13: rev-12 file plus a revision-13 script in the Lead's run folder (stdlib only: the 4 certified chains from certify_chain on job A, one certificate per target, revision fields set to 13, solver_identity.beam_s1_fix added); breaks from S1-fix (experiments.b25_solver.rounds, b25 1defda8, tcgraph a811fe6) ([[project-b25-solver]]). Revision 12: b25_pyproject_agentic branch b25solver-s1-policy 4022524 (tcgraph 014e801), experiments/b25_solver/registry_rev4.build and registry_io (split), driven by a revision-12 script in the Lead's run folder (revision fields set to 12, one certificate per target); breaks from S1-long2 (experiments/b25_solver/beam.py, b25 4022524) ([[project-b25-solver]]). Revision 11: b25_pyproject_agentic branch b25solver-s1-policy 5c554b8 (tcgraph 014e801), experiments/b25_solver/registry_rev4.build and registry_io (split), driven by a revision-11 script in the Lead's run folder (revision fields set to 11, one certificate per target, fewest cells); breaks from the S1 beam (experiments/b25_solver/beam.py, b25 e94bb61) ([[project-b25-solver]]). Revision 10: b25_pyproject_agentic main 2406ce1 (tcgraph c0087d9), experiments/b25_solver/registry_rev4.build and registry_io (split), driven by a revision-10 script in the Lead's run folder (revision fields set to 10, one certificate per target, fewest cells); breaks from B3-beam-reroot (b25 8177b6f) and B4-beam-dump-starts (b25 4707acb), experiments/b25_solver/beam.py ([[project-b25-solver]]). Revision 9: b25_pyproject_agentic main 697d0c5 (tcgraph c0087d9), experiments/b25_solver/registry_rev4.build and registry_io (split), driven by a revision-9 script in the Lead's run folder (revision fields set to 9, one certificate per target, fewest cells); breaks from B2-beam-long-words (experiments/b25_solver/beam.py, b25 a16dfe3) ([[project-b25-solver]]). Revision 8: b25_pyproject_agentic main f036926 (tcgraph c0087d9), experiments/b25_solver/registry_rev4.build and registry_io (split), driven by a revision-8 script in the Lead's run folder (revision fields set to 8, one certificate per target, fewest cells); breaks from B1-beam-pilot (experiments/b25_solver/beam.py, b25 a49314f) ([[project-b25-solver]]). Revision 7: b25_pyproject_agentic main 0ecaad5 (tcgraph 859448b), experiments/b25_solver/registry_rev4.build and registry_io (split), driven by a revision-7 script in the Lead's run folder (revision fields set to 7, one certificate per target); breaks from A-dense-m2 (experiments/b25_solver/expa.py, b25 47ccdae) ([[project-b25-solver]]). Revision 6: b25_pyproject_agentic b25solver-registry-certs edd5426, experiments/challenge_gen/bench/registry_io.py (split; load restores the chains). Revision 5: b25_pyproject_agentic b25solver-mixer-bridge ec7f072 (tcgraph ba72168), experiments/b25_solver/registry_rev4.build driven by a revision-5 script in the Lead's run folder (revision fields set to 5); breaks from E4-blind-insertion-R (b25 89d8bda) and E4-mixer (b25 4a4cf7c, certificates rebuilt with the mixer_replay bridge fix ec7f072) ([[project-b25-solver]]). Revision 4: b25_pyproject_agentic b25solver-stage1 f693f81 (tcgraph ba72168), experiments/b25_solver/registry_rev4.py; breaks from E2-whitehead-solvers, E3-whitehead-loop and E0-rebuild-seed-pool ([[project-b25-solver]]). Revision 3: b25_pyproject_agentic t028-pilot ad87d88, experiments/challenge_gen/t028/mixer_registry_rev3.py (builder and validation) and mixer_chain_cert.py (chained certificates); mixer runs via experiments/challenge_gen/t028/mixer_rung.py and jobs/run_t028_mixer*.sh. Revision 2: b25_pyproject_agentic t028-pilot ae6ca36, experiments/challenge_gen/t028/build_public_registry.py (sha256 ff0d7124457afcfeacebf7ca84c286f5b3439e5c8bc167a72dc755ddc1240d13). Revision 1: b25_pyproject_agentic, branch t027-candidates-solvers: experiments/challenge_gen/solvers/build_candidates.py (sha256 63118b080b9a4702f568d6bc58c57cbf693cadcfd3189dea1273d725dfb1418e; solver harness, 13 files, sha256 b826ff9852b97549b7c65cee0405485d509ef9c5ab4ebecfb5b1075cdf55fb26); repo@sha added when the branch is committed"
+property_claimed: "Revision 1 records: trivial in free B(2,5), proved by an R7 certificate that re-expands exactly to its word (L0-cert). T-028 candidates (revision 2): W is trivial by construction (a product of conjugated images of certified trivial words); 200 of the 215 words are proved equal to W in the free group modulo fifth powers (certificate chain, L0); 15 reach their word through a coset-enumeration step (equality in a finitely presented cover, reproduction block in the .gz file). Revision 3: the 8 words broken by the algo-mixer reducer carry a certificate_chain proving the registry word is a product of conjugates of literal fifth powers (free B(2,5) proof; some fifth powers have period > 7, so these are not G_7 relators). Revision 4: the 7 words broken by the b25-solver carry a certificate_chain of the same kind (registry word = product of conjugates of literal fifth powers). Revision 5: the 62 words broken by the b25-solver E4 loop carry a certificate_chain of the same kind. Revision 7: the 7 words broken by experiment A carry a certificate_chain of the same kind. Revision 8: the 4 words broken by the beam pilot carry a certificate_chain of the same kind. Revision 9: the 11 words broken by the B2 beam run carry a certificate_chain of the same kind. Revision 11: the 10 words broken by the S1 beam carry a certificate_chain of the same kind. Revision 12: the 39 words broken by the S1-long2 sweep carry a certificate_chain of the same kind. Revision 13: the 4 words broken by S1-fix carry a certificate_chain of the same kind. Revision 10: the 13 words broken by the B3 and B4 beam runs carry a certificate_chain of the same kind. 'shortest_known' words equal the registry word only by the solver steps that produced them (not certified). 'candidates' holds human-approved challenge candidates; 'tested' holds evaluated words that are not candidates, with their solver verdicts."
 vetting:
   - check: "L0 of every certificate against its word, R7 only; words equal their sources; reproduction chains equal the Validator's"
     tool: "Validator's independent expander and chain (b25 d1b5d0f, tcgraph 63564c3)"
@@ -107,7 +107,97 @@ vetting:
     result: "identical; accept ok (77 broken with certificate, 138 candidates, 24 shortest_known)"
     date: 2026-11-06
     by: agent/lead (asetlearning)
-stats: {revision_1: {min_len: 47, max_len: 1548}, t028_candidates_rev3: {n: 207, with_shortest_known: 38}, t028_candidates_rev4: {n: 200, with_shortest_known: 36}, t028_candidates_rev5: {n: 138, min_len: 156, median_len: 729, max_len: 1313, with_shortest_known: 24}, t028_candidates: {n: 215, min_len: 138, median_len: 602, max_len: 1313, certified: 200}}
+  - check: "20 experiment A breaks (7 targets; 6 on the registry word, end-word rows as E4 chain + insertion): every core a literal reduced fifth power x^5; product of conj^-1 core conj, g^-1 g free-reduces to the rev-6 registry word; ids open rev-6 candidates"
+    tool: "bench solver contract (verified-cert); Lead's own replay; Validator's own replay"
+    scope: "free B(2,5) — proof"
+    result: "20/20 CONFIRMED, [[2026-11-07-b25-solver-experiment-a-breaks-check]]"
+    date: 2026-11-09
+    by: agent/validator (asetlearning)
+  - check: "revision 7 file: 7 moved ids equal the confirmed targets; bench accept ok (84 broken with certificate, 84 replayed, 131 candidates, ids unique); split round trip equal; no machine paths"
+    tool: "bench accept via the builder; registry_io.load round trip; Lead's path grep"
+    scope: "free B(2,5) — proof (certificates replayed by accept); syntactic"
+    result: "ok; counts as stated; 0 paths"
+    date: 2026-11-09
+    by: agent/lead (asetlearning)
+  - check: "9 beam pilot breaks (4 targets; arms B, M and control C): every core a literal reduced fifth power x^5; product of conj^-1 core conj, g^-1 g free-reduces to the rev-7 registry word; ids open rev-7 candidates"
+    tool: "bench solver contract (verified-cert); Lead's own replay; Validator's own replay"
+    scope: "free B(2,5) — proof"
+    result: "9/9 PASS, [[2026-11-09-b25-solver-beam-pilot-partial-breaks-check]]"
+    date: 2026-11-10
+    by: agent/validator (asetlearning)
+  - check: "revision 8 file: 4 moved ids equal the confirmed targets; bench accept ok (88 broken with certificate on the registry word, 88 replayed, 127 candidates, ids unique); 92 chains in the gz; split round trip equal; no machine paths"
+    tool: "bench accept via the builder; registry_io.load round trip; Lead's path grep"
+    scope: "free B(2,5) — proof (certificates replayed by accept); syntactic"
+    result: "ok; counts as stated; 0 paths"
+    date: 2026-11-10
+    by: agent/lead (asetlearning)
+  - check: "11 B2 beam breaks (11 targets, arm B): every core a literal reduced fifth power x^5; product of conj^-1 core conj, g^-1 g free-reduces to the rev-8 registry word; ids open rev-8 candidates"
+    tool: "bench solver contract (verified-cert); Lead's own replay; Validator's own replay"
+    scope: "free B(2,5) — proof"
+    result: "11/11 PASS, [[2026-11-12-b25-solver-beam-b2-breaks-check]]"
+    date: 2026-11-12
+    by: agent/validator (asetlearning)
+  - check: "revision 9 file: 11 moved ids equal the confirmed targets; bench accept ok (99 broken with certificate on the registry word, 99 replayed, 116 candidates, ids unique); 103 chains in the gz; split round trip equal; no machine paths"
+    tool: "bench accept via the builder; registry_io.load round trip; Lead's path grep"
+    scope: "free B(2,5) — proof (certificates replayed by accept); syntactic"
+    result: "ok; counts as stated; 0 paths"
+    date: 2026-11-12
+    by: agent/lead (asetlearning)
+  - check: "10 B3 beam breaks (arm B with re-rooting): every core a literal reduced fifth power x^5; product of conj^-1 core conj, g^-1 g free-reduces to the rev-9 registry word; ids open rev-9 candidates"
+    tool: "bench solver contract (verified-cert); Lead's own replay; Validator's own replay"
+    scope: "free B(2,5) — proof"
+    result: "10/10 PASS, [[2026-11-12-b25-solver-beam-b3-breaks-check]]"
+    date: 2026-11-12
+    by: agent/validator (asetlearning)
+  - check: "3 B4 beam breaks (arms B and BS, chains start at B3 word-dump words): every core a literal reduced fifth power x^5; product of conj^-1 core conj, g^-1 g free-reduces to the rev-9 registry word; ids open rev-9 candidates"
+    tool: "bench solver contract (verified-cert); Lead's own replay; Validator's own replay"
+    scope: "free B(2,5) — proof"
+    result: "3/3 PASS, [[2026-11-13-b25-solver-beam-b4-breaks-check]]"
+    date: 2026-11-13
+    by: agent/validator (asetlearning)
+  - check: "revision 10 file: 13 moved ids equal the confirmed targets; bench accept ok (112 broken with certificate on the registry word, 112 replayed, 103 candidates, ids unique); 116 chains in the gz; split round trip equal; no machine paths"
+    tool: "bench accept via the builder; registry_io.load round trip; Lead's path grep"
+    scope: "free B(2,5) — proof (certificates replayed by accept); syntactic"
+    result: "ok; counts as stated; 0 paths"
+    date: 2026-11-13
+    by: agent/lead (asetlearning)
+  - check: "10 S1 beam breaks (certificates off in the runs; chains certified by the Lead with certify_chain afterwards): every core a literal reduced fifth power x^5; product of conj^-1 core conj, g^-1 g free-reduces to the rev-10 registry word; ids open rev-10 candidates"
+    tool: "bench verify_break (verified-cert) on the Lead's certificates; Validator's own replay"
+    scope: "free B(2,5) — proof"
+    result: "10/10 PASS, [[2026-11-13-b25-solver-s1-c3-6-14-break-check]] (main text and addenda 1–4)"
+    date: 2026-11-15
+    by: agent/validator (asetlearning)
+  - check: "revision 11 file: 10 moved ids equal the confirmed targets; bench accept ok (122 broken with certificate on the registry word, 122 replayed, 93 candidates, ids unique); 126 chains in the gz; split round trip equal; candidates and the 124 old tested records unchanged (Validator); no machine paths"
+    tool: "bench accept via the builder; registry_io.load round trip; Validator's record diff; Lead's path grep"
+    scope: "free B(2,5) — proof (certificates replayed by accept); syntactic"
+    result: "ok; counts as stated; 0 paths"
+    date: 2026-11-15
+    by: agent/lead (asetlearning)
+  - check: "39 S1-long2 breaks (certificates off in the run; chains certified by the Lead with certify_chain afterwards): every core a literal reduced fifth power x^5; product of conj^-1 core conj, g^-1 g free-reduces to the rev-11 registry word; ids open rev-11 candidates"
+    tool: "bench verify_break (verified-cert) on the Lead's certificates; Validator's own replay"
+    scope: "free B(2,5) — proof"
+    result: "39/39 PASS, [[2026-11-13-b25-solver-s1-c3-6-14-break-check]] (addenda 5–7)"
+    date: 2026-11-19
+    by: agent/validator (asetlearning)
+  - check: "revision 12 file: 39 moved ids equal the confirmed targets; bench accept ok (161 broken with certificate on the registry word, 161 replayed, 54 candidates, ids unique); 165 chains in the gz; split round trip equal; no machine paths"
+    tool: "bench accept via the builder; registry_io.load round trip; Lead's path grep"
+    scope: "free B(2,5) — proof (certificates replayed by accept); syntactic"
+    result: "ok; counts as stated; 0 paths"
+    date: 2026-11-19
+    by: agent/lead (asetlearning)
+  - check: "revision 13: the 4 S1-fix certificates (C3|4|8, C3r2|2,3|28, C3r2|2,3|7, C3|9|10): product equals the rev-12 registry word (sha256), own L0 replay, abelianization mod 5, B0(2,5) with controls"
+    tool: "Validator's own free reduction and GAP/anupq B0(2,5) driver (order 5^34, class 12)"
+    scope: "free B(2,5) — proof (L0 replay); abelianization and B0 are screens"
+    result: "4/4 PASS, [[2026-11-24-b25-solver-job-a-4-breaks-check]]"
+    date: 2026-11-24
+    by: agent/validator (asetlearning)
+  - check: "revision 13 file: 4 moved ids equal the confirmed targets; bench accept (165 broken with certificate on the registry word, 165 replayed, 50 candidates, 4 with shortest_known, ids unique); Lead's own free-group replay of the 4 new chains; no machine paths"
+    tool: "bench accept (b25 1defda8); registry_io.load round trip; Lead's replay and path grep"
+    scope: "free B(2,5) — proof (certificates replayed by accept); syntactic"
+    result: "ok; counts as stated; 0 paths"
+    date: 2026-11-24
+    by: agent/lead (asetlearning)
+stats: {revision_1: {min_len: 47, max_len: 1548}, t028_candidates_rev3: {n: 207, with_shortest_known: 38}, t028_candidates_rev4: {n: 200, with_shortest_known: 36}, t028_candidates_rev5: {n: 138, min_len: 156, median_len: 729, max_len: 1313, with_shortest_known: 24}, t028_candidates_rev7: {n: 131, min_len: 156, median_len: 732, max_len: 1313, with_shortest_known: 24}, t028_candidates_rev8: {n: 127, min_len: 156, median_len: 734, max_len: 1313, with_shortest_known: 24}, t028_candidates_rev9: {n: 116, min_len: 156, median_len: 739, max_len: 1313, with_shortest_known: 19}, t028_candidates_rev10: {n: 103, min_len: 156, median_len: 768, max_len: 1313, with_shortest_known: 13}, t028_candidates_rev11: {n: 93, min_len: 156, median_len: 726, max_len: 1263, with_shortest_known: 11}, t028_candidates_rev12: {n: 54, min_len: 156, median_len: 808, max_len: 1255, with_shortest_known: 6}, t028_candidates_rev13: {n: 50, min_len: 156, median_len: 793, max_len: 1249, with_shortest_known: 4}, t028_candidates: {n: 215, min_len: 138, median_len: 602, max_len: 1313, certified: 200}}
 used_by: ["`[[challenge-gen-success-metrics]]` (solver resilience, registry rules)"]
 supersedes: ""
 superseded_by: ""
@@ -229,6 +319,181 @@ Each record has:
 - **Pointers.** Each of the 81 tested records with a chain has `certificate_chain_ref` {file, sha256 of the chain as canonical JSON (sorted keys, no spaces)} instead of `certificate_chain`. The registry's `certificates_file` gives the gz path and the sha256 of the compressed and uncompressed bytes.
 - **Loading.** `registry_io.load` (b25 edd5426) checks all three kinds of hash and puts `certificate_chain` back, so code that worked on revision 5 works unchanged; see How to load.
 
+## Revision 7 (2026-11-09): experiment A breaks
+
+> [!info] Plain English
+> Experiment A (A-dense-m2) ran blind-pool insertion on all 138 remaining candidates, with many more attempts on long words than E4 (up to 1.5 CPU-hours per word and pool) and a new pool of fifth powers of longer periods (8 ≤ |v| ≤ 12) for words of at least 500 letters. It broke 7 candidates; the long pool broke 4 of them. Each break has a certificate that three independent checks replayed. 131 candidates remain.
+
+| id | registry length | route | cells |
+|---|---|---|---|
+| C1\|16\|2 | 834 | insertion, v5 pool (\|v\| ≤ 5) + R2.5 | 41 |
+| C1\|12\|14 | 770 | insertion, long pool (8 ≤ \|v\| ≤ 12) + R2.5 | 40 |
+| C1\|16\|17 | 720 | insertion, long pool + R2.5 | 20 |
+| C3\|6\|23 | 667 | E4 loop end word (362 letters) + insertion, T-blind pool (\|v\| ≤ 7) + R2.5 | 181 |
+| C1\|12\|1 | 639 | insertion, long pool + R2.5 | 40 |
+| C1\|12\|25 | 615 | insertion, long pool + R2.5 | 25 |
+| C1\|8\|16 | 514 | insertion, T-blind pool + R2.5 | 42 |
+
+- **Run.** A-dense-m2, job 20261106-182636-716a09 (cpuserver, 25.3 h): 280,381 attempts over 202 target words (the 138 registry words and the 64 E4 end words that differ), pools T-blind, v5 and long; 80% of attempts chosen by longest common factor with the target, 20% at random; no local search.
+- **Certificates.** 20 verified breaks in all (C1\|16\|17 by 10 different pool words); the registry keeps one per target, preferring a break of the registry word itself, then the fewest cells. The C3\|6\|23 chain goes registry word → E4 end word → empty. Records carry `pool_break` with route, experiment, job and n_cells; the note names the pool word. `solver_identity.expa_dense_m2` describes the program.
+- **Caveats.** Certificate cells include fifth powers of period up to 77. Hardness of the 131 is relative to the solvers listed in revisions 2–7.
+
+## Revision 8 (2026-11-10): beam pilot breaks
+
+> [!info] Plain English
+> The beam pilot (B1-beam-pilot) chained insertions: each blind-pool insertion + R2.5 gives a certified rewrite of the word, and the best rewrites are expanded again, up to 6 insertions deep, keeping 16 per layer. It ran on 10 unbroken candidates of 519–796 letters, with a control arm of single insertions as in experiment A. It broke 4 candidates; two of them (C3\|9\|25, C3\|4\|18) only the beam broke, although the control got more CPU. Each break has a certificate that three independent checks replayed. 127 candidates remain.
+
+| id | registry length | route of the kept certificate | cells |
+|---|---|---|---|
+| C3\|9\|25 | 796 | beam, arm M (new letters weighted 0.5), chain depth 3, last insertion T-blind pool (\|v\| ≤ 7) + R2.5 | 156 |
+| C1\|16\|29 | 685 | control arm C, one insertion, long pool (8 ≤ \|v\| ≤ 12) + R2.5 | 143 |
+| C3\|4\|18 | 674 | beam, arm B (score = length), chain depth 4, last insertion T-blind pool + R2.5 | 257 |
+| C1\|12\|20 | 593 | control arm C, one insertion, long pool + R2.5 | 34 |
+
+- **Run.** B1-beam-pilot, job 20261109-183503-e326b6 (cpuserver, 25.5 h): arms B (μ = 1), M (μ = 0.5) and control C (flat insertion), 10 targets; roots = registry word, E4 end word and experiment A's shortest verified shortening; pools T-blind, v5 and long.
+- **Certificates.** 9 verified breaks in all (B 4, M 3, C 2); the registry keeps the one with the fewest cells per target, so two kept certificates come from the control arm, although B and M also broke those targets. Every chain goes registry word → empty. Records carry `pool_break` with route, experiment, job and n_cells. `solver_identity.beam_pilot_b1` describes the program.
+- **Caveats.** Certificate cells include fifth powers of period up to 76. Hardness of the 127 is relative to the solvers listed in revisions 2–8.
+
+## Revision 9 (2026-11-12): B2 beam breaks
+
+> [!info] Plain English
+> The B2 beam run (B2-beam-long-words) ran the beam over insertion chains (arm B, score = length; width 12, up to 4 insertions deep, 6 CPU-hours per word) on all 104 remaining candidates of at least 500 letters. It broke 11, among them C3\|6\|7 at 1017 letters, the longest word broken so far. Nine of the eleven chains start from a shortened word found in experiment A. Each break has a certificate that three independent checks replayed. 116 candidates remain.
+
+| id | registry length | chain depth | last pool | cells |
+|---|---|---|---|---|
+| C3\|6\|7 | 1017 | 2 | v5 | 139 |
+| C3\|6\|0 | 978 | 2 | v5 | 268 |
+| C3r2\|2,3\|25 | 916 | 1 | T-blind | 299 |
+| C3\|6\|4 | 911 | 2 | v5 | 144 |
+| C1\|12\|26 | 732 | 2 | long | 138 |
+| C3r2\|2,2\|9 | 728 | 3 | v5 | 123 |
+| C3r2\|2,2\|27 | 704 | 3 | v5 | 134 |
+| C3\|6\|16 | 683 | 4 | v5 | 169 |
+| C3\|6\|1 | 682 | 3 | T-blind | 174 |
+| C3r2\|2,2\|22 | 615 | 2 | v5 | 112 |
+| C3\|4\|20 | 571 | 2 | T-blind | 205 |
+
+- **Run.** B2-beam-long-words, job 20261111-021531-a885ac (cpuserver, 22.1 h): arm B on 104 targets, control C (flat insertion) on 10 of them (neither arm broke any of those 10); roots = registry word, E4 end word and experiment A's shortest verified shortening; pools T-blind, v5 (\|v\| ≤ 5) and long (8 ≤ \|v\| ≤ 12).
+- **Certificates.** One per target (each target was broken once); every chain goes registry word → empty. Records carry `pool_break` with route, experiment, job and n_cells. `solver_identity.beam_b2` describes the program.
+- **Not included.** C3\|4\|2: the beam reached the empty word 43 times, but every chain passes through a kbmag step of its E4 end word that the certifier does not yet certify; it stays a candidate.
+- **Caveats.** Certificate cells include fifth powers of period up to 56. Hardness of the 116 is relative to the solvers listed in revisions 2–9.
+
+## Revision 10 (2026-11-13): B3 and B4 beam breaks
+
+> [!info] Plain English
+> Two more beam runs broke 13 candidates. B3 restarted the beam from any word at most 75% of its start (at most 3 times per word) and ran on the 23 unbroken candidates under 500 letters and 20 longer words that B2 had shortened: 10 breaks, 7 of them long words that broke only after a restart. B4 started from the shortest words B3 had saved, and on the 4 longest words first ran a greedy shortening step: 3 breaks, among them C3\|6\|13 at 1109 letters, the longest word broken so far. Each break has a certificate that three independent checks replayed. 103 candidates remain.
+
+| id | registry length | run | arm | chain depth | last pool | cells |
+|---|---|---|---|---|---|---|
+| C3\|6\|13 | 1109 | B4 | BS | 2 | T-blind | 405 |
+| C3\|6\|8 | 1100 | B3 | B | 3 | T-blind | 214 |
+| C3\|6\|5 | 816 | B3 | B | 1 | T-blind | 217 |
+| C3\|4\|23 | 744 | B3 | B | 1 | T-blind | 277 |
+| C3r2\|3,3\|3 | 734 | B3 | B | 3 | v5 | 200 |
+| C3\|4\|29 | 730 | B3 | B | 2 | v5 | 341 |
+| C3\|6\|28 | 715 | B3 | B | 4 | T-blind | 240 |
+| C1\|8\|11 | 459 | B4 | B | 4 | v5 | 68 |
+| C1\|12\|16 | 458 | B3 | B | 1 | T-blind | 66 |
+| C3\|4\|5 | 454 | B3 | B | 2 | v5 | 212 |
+| C3\|4\|1 | 418 | B3 | B | 1 | T-blind | 155 |
+| C1\|8\|24 | 404 | B4 | B | 3 | T-blind | 136 |
+| C1\|8\|12 | 402 | B3 | B | 4 | T-blind | 218 |
+
+- **Runs.** B3-beam-reroot, job 20261112-033029-51091b (cpuserver, 6.0 h): arm B (width 12, depth ≤ 4, 6 CPU-h per word) with re-rooting (0.75, at most 3) on 43 targets. B4-beam-dump-starts, job 20261112-140433-c93577 (cpuserver, 10.7 h): the 2 shortest B3-dump words of each target as extra start words (their chains kept); arm B on the 29 B3 targets without a break (6 CPU-h), arm BS on the 4 longest (a width-1 greedy shortening step, then the beam; 12 CPU-h). Pools T-blind, v5 and long as in B2.
+- **Certificates.** One per target, the one with the fewest cells; every chain goes registry word → empty (for B4 through the B3 dump word). Records carry `pool_break` with route, experiment, job and n_cells. `solver_identity.beam_b3` and `beam_b4` describe the programs.
+- **Not included.** C3\|4\|2: reached 56 letters in B3 and B4, not the empty word; the earlier empties pass through a kbmag step that the closure search did not certify at caps 10⁷ and 2·10⁷ (job 20261111-223037-47a958). It stays a candidate.
+- **Caveats.** Certificate cells include fifth powers of period up to 49. Hardness of the 103 is relative to the solvers listed in revisions 2–10.
+
+## Revision 11 (2026-11-15): S1 beam breaks
+
+> [!info] Plain English
+> The S1 beam broke 10 candidates, 9 of them with more than 990 letters, among them C3r2\|3,3\|0 at 1313 letters, the longest word of the benchmark. S1 adds three things to the B-beam: each expansion runs a loop of moves (fast R2.5, Whitehead, blind-pool insertion and a run flip that replaces a periodic run v^q by v^(q−5)); the attempts of one word run on many workers at once; and the beam restarts from a reservoir of saved states instead of stopping. Each break has a certificate that two independent checks replayed. 93 candidates remain.
+
+| id | registry length | S1 run | last move | cells |
+|---|---|---|---|---|
+| C3r2\|3,3\|0 | 1313 | continuation | T-blind | 1215 |
+| C3\|9\|28 | 1257 | sweep | long | 153 |
+| C3\|9\|21 | 1207 | sweep | flip | 193 |
+| C3\|9\|0 | 1173 | sweep | flip | 94 |
+| C3\|6\|14 | 1172 | single target | T-blind | 274 |
+| C3\|6\|18 | 1169 | sweep | T-blind | 509 |
+| C3\|6\|29 | 1076 | sweep | T-blind | 695 |
+| C3\|6\|2 | 1034 | sweep | flip | 367 |
+| C3\|9\|3 | 991 | mid sweep | flip | 104 |
+| C1\|8\|14 | 462 | residue sweep | flip | 11 |
+
+- **Runs** (cpuserver, all with certificates off; the Lead certified each chain afterwards with `certify_chain`): single target C3\|6\|14 (job 20261113-225145-34da1a); mid sweep (20261113-230647-c8d3a3); sweep of the candidates of ≥ 800 letters, longest first, 15 workers, 30 min wall per word (20261113-231126-8eb343; 28 of 44 targets run, 6 breaks); C3r2\|3,3\|0 continued from its 8 saved 747-letter words, 16 workers (20261114-151119-676019; broke after 2.3 h, 54 steps); sweep from kbmag residues (20261114-151345-49e2c6; 5 min per word; broke C1\|8\|14 from its registry word in one step, none of the residues; the residues were truncated kbmag output and non-trivial, see the correction under revision 12).
+- **Certificates.** One per target; every chain goes registry word → empty (for the continuation through the saved words, chains kept). Records carry `pool_break` with route, experiment, job and n_cells. `solver_identity.beam_s1` describes the program.
+- **Caveats.** Certificate cells include fifth powers of period up to 56. Hardness of the 93 is relative to the solvers listed in revisions 2–11.
+
+## Revision 12 (2026-11-19): S1-long2 sweep
+
+> [!info] Plain English
+> The S1 beam ran on all 93 candidates from their registry words, 45 minutes per word on 16 workers, longest first, and broke 39 of them (249–1263 letters). Each break has a certificate that two independent checks replayed. A parallel run of the same beam on the kbmag residues of all 93 words (36–37 letters, 40 minutes each) emptied none. 54 candidates remain. **Correction 2026-11-20:** the 'kbmag residues' were first-line truncations of kbmag's wrapped output, not reductions. All 93 are non-trivial in B0(2,5), so the residue runs searched non-trivial words and say nothing about peaks. The real kbmag n0 result is the registry word shortened by 0–6 letters.
+
+| id | registry length | last move | cells |
+|---|---|---|---|
+| C3\|9\|11 | 1263 | T-blind | 404 |
+| C1\|24\|20 | 1093 | long | 114 |
+| C3\|9\|23 | 981 | flip | 180 |
+| C1\|16\|27 | 957 | T-blind | 73 |
+| C1\|24\|14 | 904 | long | 91 |
+| C1\|16\|15 | 897 | flip | 25 |
+| C3\|6\|20 | 896 | T-blind | 129 |
+| C3\|6\|10 | 866 | T-blind | 208 |
+| C3r2\|3,3\|7 | 822 | T-blind | 138 |
+| C1\|16\|16 | 804 | flip | 23 |
+| C3\|9\|15 | 791 | T-blind | 669 |
+| C3\|4\|21 | 774 | T-blind | 207 |
+| C3\|6\|25 | 726 | T-blind | 328 |
+| C3r2\|2,3\|8 | 709 | v5 | 105 |
+| C1\|12\|11 | 709 | v5 | 132 |
+| C3\|6\|9 | 701 | T-blind | 335 |
+| C3r2\|3,3\|13 | 689 | T-blind | 340 |
+| C1\|12\|22 | 688 | long | 112 |
+| C1\|12\|18 | 683 | T-blind | 66 |
+| C3\|4\|26 | 681 | T-blind | 353 |
+| C3\|4\|16 | 669 | T-blind | 401 |
+| C3r2\|2,3\|15 | 664 | T-blind | 198 |
+| C3r2\|2,3\|10 | 657 | T-blind | 193 |
+| C3r2\|2,3\|21 | 643 | v5 | 236 |
+| C1\|12\|9 | 573 | flip | 53 |
+| C3r2\|2,3\|6 | 567 | T-blind | 284 |
+| C3r2\|2,3\|2 | 552 | flip | 518 |
+| C3\|4\|2 | 533 | v5 | 468 |
+| C1\|8\|2 | 525 | v5 | 62 |
+| C3\|6\|12 | 494 | v5 | 296 |
+| C1\|12\|19 | 494 | flip | 29 |
+| C1\|8\|17 | 475 | T-blind | 201 |
+| C1\|16\|4 | 453 | T-blind | 76 |
+| C3r2\|3,3\|9 | 451 | T-blind | 130 |
+| C1\|8\|18 | 398 | T-blind | 71 |
+| C1\|8\|9 | 359 | T-blind | 73 |
+| C1\|6\|10 | 307 | T-blind | 380 |
+| C3r2\|3,3\|25 | 303 | T-blind | 228 |
+| C1\|6\|29 | 249 | v5 | 133 |
+
+- **Run** (cpuserver, certificates off; the Lead certified each chain afterwards with `certify_chain`): S1-long2, job 20261116-010652-977edb (2026-11-16/17, 46 h); starts: the registry word and the shortest saved S1 words with their chains. Companion run S1-kbres2, job 20261116-011409-e40fdb: the same beam from the kbmag residues, 0 of 93 empty (residues down to 14–37 letters; void, the residues were truncated kbmag output and are non-trivial in B0(2,5)).
+- **Certificates.** One per target; every chain goes registry word → empty. Records carry `pool_break` with route, experiment, job and n_cells. `solver_identity.beam_s1_long2` describes the run.
+- **Caveats.** Certificate cells include fifth powers of period up to 125. Hardness of the 54 is relative to the solvers listed in revisions 2–12.
+
+## Revision 13 (2026-11-24): S1-fix rounds
+
+> [!info] Plain English
+> S1-long2 stopped at its time cap while 8 candidates were still getting shorter. S1-fix restarted the S1 beam on those 8 from their shortest saved words, in rounds of 45 minutes on 16 workers each, and broke 4 of them in rounds 1–2 (452–1255 letters). Each break has a certificate that two independent checks replayed. The other 4 stalled. 50 candidates remain.
+
+| id | registry length | last move | cells |
+|---|---|---|---|
+| C3\|9\|10 | 1255 | flip | 425 |
+| C3r2\|2,3\|7 | 950 | v5 | 984 |
+| C3r2\|2,3\|28 | 949 | T-blind | 552 |
+| C3\|4\|8 | 452 | T-blind | 272 |
+
+- **Run** (cpuserver, certificates off; certified afterwards with `certify_chain`): S1-fix, job 20261123-173145-abbb2e (2026-11-23/24, 6.0 h); experiments.b25_solver.rounds, max 6 rounds, stopped after round 3 when every target had broken or stalled. Every chain starts at the registry word. All 92 round root words pass abelianization mod 5 and B0(2,5).
+- **Certificates.** One per target; every chain goes registry word → empty. C3r2\|2,3\|28 was an uncertified candidate (d_steps 2); this is its first L0 certificate. `solver_identity.beam_s1_fix` describes the run.
+- **Also run, no change to the registry:** P1-kbmix (job 20261123-182530-d29a4e): kbmag wordreduce with 9 rule sets (up to 10⁷ rules) and the algo-mixer reducer with 11 rule sets shortened none of the 54 rev-12 candidates; the mixer result is incomplete for 14 words in 7 rule sets (memory limit).
+- **Caveats.** Hardness of the 50 is relative to the solvers listed in revisions 2–13.
+
 ## Derivation
 
 1. **Originals.** Copied from Lead's private file of the 12 confirmed T-024 words: word, R7 certificate and the relators it uses. Only the four words that left residuals are included.
@@ -286,12 +551,18 @@ for rec in reg["candidates"] + reg["tested"]:
 | 4 | 2026-11-05 | `deed34a3…0e03` | b25-solver: 7 candidates broken (C1\|16\|3, C3\|4\|17, C3\|4\|13, C3\|4\|28 by Whitehead + R; C1\|6\|1, C3\|4\|15, C3\|4\|22 by blind-pool insertion + R2.5), each with a Validator-confirmed certificate, moved to `tested`; 200 candidates remain; `solver_identity.whitehead_minimisation` added | owner (approved 2026-11-05) |
 | 5 | 2026-11-06 | `69afbb04…80cd` | b25-solver E4 loop: 62 candidates broken (51 blind-pool insertion T-blind, 4 v5 control, 5 insertion then loop, 2 algo-mixer last stage), each with a Validator-confirmed certificate, moved to `tested`; 138 candidates remain; `solver_identity.e4_solver_loop` added | owner (approved 2026-11-06) |
 | 6 | 2026-11-06 | `cef5ff2d…2052` | format only: `certificate_chain` of the 81 tested records moved to `b25_challenge_certificates.json.gz` (`d8f0a108…d3e7`), `certificate_chain_ref` with per-record sha256; records and words unchanged; 9.3 MB → 2.0 MB + 149 KB | owner (requested 2026-11-06) |
+| 7 | 2026-11-09 | `993334f4…e5f6` | b25-solver experiment A (A-dense-m2): 7 candidates broken (C1\|16\|2, C1\|12\|14, C1\|16\|17, C3\|6\|23, C1\|12\|1, C1\|12\|25, C1\|8\|16; 4 by the long pool), each with a Validator-confirmed certificate, moved to `tested`; 131 candidates remain; certificates file `bfe51ec5…d91f`; `solver_identity.expa_dense_m2` added | owner (approved 2026-11-09) |
+| 8 | 2026-11-10 | `e15e5e77…556c` | b25-solver beam pilot (B1-beam-pilot): 4 candidates broken (C3\|9\|25, C1\|16\|29, C3\|4\|18, C1\|12\|20; C3\|9\|25 and C3\|4\|18 by the beam only), each with a Validator-confirmed certificate, moved to `tested`; 127 candidates remain; certificates file `417bcafd…7bbb`; `solver_identity.beam_pilot_b1` added | owner (approved 2026-11-10) |
+| 9 | 2026-11-12 | `2fcc238d…8e86` | b25-solver B2 beam run (B2-beam-long-words): 11 candidates broken (C3\|6\|7, C3\|6\|0, C3r2\|2,3\|25, C3\|6\|4, C1\|12\|26, C3r2\|2,2\|9, C3r2\|2,2\|27, C3\|6\|16, C3\|6\|1, C3r2\|2,2\|22, C3\|4\|20), each with a Validator-confirmed certificate, moved to `tested`; 116 candidates remain; certificates file `b64a4f19…5805`; `solver_identity.beam_b2` added | owner (approved 2026-11-12) |
+| 10 | 2026-11-13 | `df3cbb81…6cb3` | b25-solver B3 and B4 beam runs (B3-beam-reroot, B4-beam-dump-starts): 13 candidates broken (C1\|12\|16, C1\|8\|11, C1\|8\|12, C1\|8\|24, C3r2\|3,3\|3, C3\|4\|1, C3\|4\|23, C3\|4\|29, C3\|4\|5, C3\|6\|13, C3\|6\|28, C3\|6\|5, C3\|6\|8), each with a Validator-confirmed certificate, moved to `tested`; 103 candidates remain; certificates file `b123440d…ea5f`; `solver_identity.beam_b3` and `beam_b4` added | owner (approved 2026-11-13) |
+| 11 | 2026-11-15 | `bc1abb97…2088` | b25-solver S1 beam: 10 candidates broken (C3r2\|3,3\|0, C3\|9\|28, C3\|9\|21, C3\|9\|0, C3\|6\|14, C3\|6\|18, C3\|6\|29, C3\|6\|2, C3\|9\|3, C1\|8\|14), each with a Validator-confirmed certificate, moved to `tested`; 93 candidates remain; certificates file `21edae51…05ab`; `solver_identity.beam_s1` added | owner (approved 2026-11-15) |
+| 12 | 2026-11-19 | `7d732834…e6cf` | b25-solver S1-long2 sweep: 39 candidates broken (249–1263 letters), each with a Validator-confirmed certificate, moved to `tested`; 54 candidates remain; certificates file `9fc1ce84…59d7`; `solver_identity.beam_s1_long2` added | owner (approved 2026-11-19) |
 
 ## Related material
 - [[datasets-convention]]
 - [[challenge-gen-success-metrics]]: levels, solver resilience and the registry rules
 - [[t024-challenge-census-and-onion-probe-2026-10-17]]: where these words come from, and their solver history
-- [[project-b25-solver]]: the project behind the revision 4 and 5 breaks
+- [[project-b25-solver]]: the project behind the revision 4, 5 and 7 breaks
 - [[2026-10-20-t027-solver-reproduction]]: the Validator's reproduction of the owner's chain
 - [[Challenge Generation/_progress]]
 - [[project-challenge-gen]]
