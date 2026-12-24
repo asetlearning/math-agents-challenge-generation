@@ -71,12 +71,13 @@ The agents' VM is small: 2 CPUs, about 3 GB RAM, no GPU. Projects with an execut
   - Changes to repo code need a commit on an experiment branch first. Ask Lead, since only Lead commits.
   - Pin submodules explicitly where the profile says so.
 - **Run.**
-  - `rjob submit <dir>` returns a job id.
+  - `rjob submit <dir>` returns a job id. Exit 75 means try again later; exit 2 means fix the spec, since a retry can't help. Codes: [[dep-remote-jobs]].
   - Then run `rjob wait <id>` in the background; it is not a heavy process.
   - Check progress with `rjob status|logs <id>` and stop a job with `rjob cancel <id>`. Commands on a job id find its host from the local record; no `--host` needed.
   - Don't poll in a tight loop.
 - **Results.**
   - `rjob fetch <id>` copies results to the profile's `runs_dir/<job-id>/`. Fetch summaries first with `--include`; bulky raw outputs go straight to the Mac backup (below) rather than the VM.
+  - Output file names: printable ASCII, no backslash, and never two names that differ only in case. A job that breaks this ends `failed` although its results are fine: `rjob status <id>` names the files, `fetch` gets the rest, and `rjob cleanup job <id> --force` deletes the unfetched ones for good.
   - The fetched `provenance.json` supplies most of the provenance record: SHAs, lock hash, input hashes, host, device and the GPU ids used.
   - **Cite the job id** in the output capture and the results note.
 - **Paid hosts start and stop on demand.** A paid host (e.g. `cpuserver`) stops itself after 30 idle minutes. `rjob submit` starts it when placement picks it (jobs over 2 h; check the plan with `--dry-run`, which says `would start cpuserver`); the start adds 1-2 min. Results on a stopped server: `rjob fetch <id> --start`. Before a series of jobs or a long fetch session: `rjob power hold cpuserver <hours>` (≤ 12 h), and `rjob power hold cpuserver 0` when done. Fetch results soon after a job ends. Use only `rjob power`: never the `nebius` CLI, never a stop through the cloud console.
